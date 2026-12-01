@@ -325,6 +325,9 @@ used to improve downstream analyses. We conclude that density ratio
 estimation is a valuable tool in synthetic data generation workflows and
 make the methodology available through the open source R-package
 densityratio.
+<<<<<<< HEAD
+>>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
+=======
 >>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
 \end{abstract}
 {\bfseries \emph Keywords}
@@ -347,8 +350,13 @@ research questions with already collected data, freeing up resources
 that would otherwise be devoted to data collection
 (\citeproc{ref-ramachandran_open_2021}{Ramachandran, Bugbee, and Murphy
 <<<<<<< HEAD
+<<<<<<< HEAD
 2021}). Sharing data with the accompanying analysis code allows others
 to validate research findings and build upon the work
+=======
+2021}). Sharing data with the accompanying with code allows others to
+validate research findings and build upon the work
+>>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
 =======
 2021}). Sharing data with the accompanying with code allows others to
 validate research findings and build upon the work
@@ -561,6 +569,9 @@ utility of multiple synthetic versions of the U.S. Current Population
 Survey. We conclude with a discussion of the results, highlight the
 strengths and weaknesses of the density ratio framework, and provide
 recommendations for future research.
+<<<<<<< HEAD
+>>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
+=======
 >>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
 
 \section{Background}\label{background}
@@ -617,6 +628,7 @@ mean-squared error (\(pMSE\)), introduced by Woo et al.
 al. (\citeproc{ref-snoke_utility_2018}{2018}), formalizes this
 intuition. Let \(I_i\) denote an indicator variable that equals \(1\) if
 <<<<<<< HEAD
+<<<<<<< HEAD
 observation \(i\) (\(i \in \{1, \dots, N\}\); \(N = \nobs + \nsyn\))
 belongs to the synthetic data, and \(0\) otherwise. These indicators are
 used in a classifier that outputs the predicted probability of
@@ -625,6 +637,8 @@ observation's scores on the variables (this can be the set of all
 variables, but also a subset). From these, the utility statistic is
 calculated as \begin{equation}\phantomsection\label{eq-pMSE}{
 =======
+=======
+>>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
 observation \(i\) (\(i \in 1, \dots, N\); \(N = \nobs + \nsyn\)) belongs
 to the synthetic data, and \(0\) otherwise. These indicators are used in
 a classifier that outputs the predicted probability of observation \(i\)
@@ -731,9 +745,14 @@ by modelling the density ratio \(r(\bx)\). In our case, we define
 numerator samples, taken from the observed data distribution,
 \(\pobs(\bx)\), and the denominator samples, taken from the synthetic
 <<<<<<< HEAD
+<<<<<<< HEAD
 data distribution, \(\psyn(\bx)\), assumed to encompass the support of
 the observed data, such that
 \begin{equation}\phantomsection\label{eq-dr}{
+=======
+data distribution, \(\psyn(\bx)\), assumed to have common support, such
+that \begin{equation}\phantomsection\label{eq-dr}{
+>>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
 =======
 data distribution, \(\psyn(\bx)\), assumed to have common support, such
 that \begin{equation}\phantomsection\label{eq-dr}{
@@ -744,6 +763,7 @@ in locations where the density ratio takes values larger than 1, too few
 synthetic observations are generated in that region. Conversely, in
 locations where the density ratio takes values smaller than one, too
 many synthetic observations are generated in that region (see
+<<<<<<< HEAD
 <<<<<<< HEAD
 Figure~\ref{fig-dr-plot}). We take the current form of the density
 ratio, instead of its reciprocal, for two reasons. First, this
@@ -764,6 +784,8 @@ densities. However, density estimation is one of the hardest tasks in
 statistical learning, unavoidably leading to estimation errors for both
 densities, especially in high dimensions
 =======
+=======
+>>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
 Figure~\ref{fig-dr-plot}). We put \(\pobs(\bx)\) in the numerator such
 that it plays the role of the actual distribution, while \(\psyn(\bx)\)
 serves as the approximating distribution (we briefly come back to this
@@ -972,6 +994,9 @@ techniques (see Appendix \ref{sec-app-A} for a brief demonstration of
 both approaches). The density ratio estimation framework thus equips
 researchers with a measure of utility which is accurate, fast to compute
 and does not require user specification of the model.
+<<<<<<< HEAD
+>>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
+=======
 >>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
 
 \subsubsection{Evaluating data utility with the density
@@ -1103,6 +1128,9 @@ Figure~\ref{fig-densities-sim1}), with the following parameters:
   Laplace distribution with location parameter \(\mu = 1\) and scale
   \(b = 1\).
 \item
+<<<<<<< HEAD
+>>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
+=======
 >>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
   Log-normal distribution with log-mean
   \(\mu_{\text{log}} = \log \{1/\sqrt{3} \}\) and log-variance
@@ -1387,6 +1415,7 @@ which is only estimated when the number of parameters is smaller than
 $n$ & $D$ & $PE$ & $PE_{\text{fixed}}$ & $KL_1$ & $KL_{\sqrt{n}}$ & $MMD$ & $pMSE_{\text{CART}_{cp}}$ & $pMSE_{\text{logit}}$ & $pMSE_{\text{logit, int}}$\\
 \midrule
 <<<<<<< HEAD
+<<<<<<< HEAD
 100 & 5 & 0.65 & 0.84 & 0.86 & 0.86 & 0.75 & 0.35 & 0.22 & 0.36\\
 100 & 25 & 0.63 & 0.68 & 0.83 & 0.93 & 0.63 & 0.32 & 0.23 & -\\
 100 & 50 & 0.54 & 0.59 & 0.68 & 0.83 & 0.51 & 0.37 & 0.34 & -\\
@@ -1398,6 +1427,19 @@ $n$ & $D$ & $PE$ & $PE_{\text{fixed}}$ & $KL_1$ & $KL_{\sqrt{n}}$ & $MMD$ & $pMS
 2000 & 5 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.97 & 0.16 & 0.30\\
 2000 & 25 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.99 & 0.25 & 0.01\\
 2000 & 50 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.96 & 0.31 & 0.01\\
+=======
+100 & 5 & 0.583 & 0.844 & 0.904 & 0.362 & 0.188\\
+100 & 25 & 0.450 & 0.838 & 0.933 & 0.368 & 0.250\\
+100 & 50 & 0.363 & 0.673 & 0.786 & 0.352 & 0.352\\
+\addlinespace
+1000 & 5 & 1.000 & 1.000 & 1.000 & 0.885 & 0.173\\
+1000 & 25 & 1.000 & 1.000 & 1.000 & 0.898 & 0.242\\
+1000 & 50 & 0.997 & 1.000 & 1.000 & 0.839 & 0.316\\
+\addlinespace
+2000 & 5 & 1.000 & 1.000 & 1.000 & 0.882 & 0.173\\
+2000 & 25 & 1.000 & 1.000 & 1.000 & 0.816 & 0.247\\
+2000 & 50 & 1.000 & 1.000 & 1.000 & 0.780 & 0.324\\
+>>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
 =======
 100 & 5 & 0.583 & 0.844 & 0.904 & 0.362 & 0.188\\
 100 & 25 & 0.450 & 0.838 & 0.933 & 0.368 & 0.250\\
@@ -1479,6 +1521,7 @@ relationships.
 
 \caption{\label{fig-sim2-results}The estimated utility measures (\(PE\),
 <<<<<<< HEAD
+<<<<<<< HEAD
 \(KL_{\sqrt{n}}\), \(MMD\) and \(pMSE_{\text{cart}_{cp}}\)) for
 \(n = 1000\) observations and \(D = 50\) variables in \(500\)
 simulations for the three increasingly accurate synthetic data models.
@@ -1487,12 +1530,17 @@ of the synthesis models, but \(PE\) and \(KL_{\sqrt{n}}\) show less
 variability and catch the synthesis model improvements more
 consistently.}
 =======
+=======
+>>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
 \(KL_{\sqrt{n}}\) and \(pMSE_{\text{cart}}\)) for \(n = 1000\)
 observations and \(D = 25\) variables in \(1000\) simulations for the
 three increasingly accurate synthetic data models. All metrics show how
 the estimated utility improves with the refinements of the synthesis
 models, but \(PE\) and \(KL_{\sqrt{n}}\) show less variability and catch
 the synthesis model improvements more consistently.}
+<<<<<<< HEAD
+>>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
+=======
 >>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
 
 \end{figure}%
@@ -1650,16 +1698,22 @@ evaluating the global utility of the two synthesis strategies, the
 improvement in synthesis models is reflected in the Pearson divergence.
 That is, the transformed modelling strategy has a higher average
 <<<<<<< HEAD
+<<<<<<< HEAD
 estimated Pearson divergence
 (\(\overline{PE}_\text{transformed} = 0.405\),
 \(\text{range} = [0.318, 0.452]\)) than the semi-continuous modelling
 strategy (\(\overline{PE}_\text{semi-continuous} = 0.104\),
 \(\text{range} = [0.093, 0.128]\)). Although the difference may seem
 =======
+=======
+>>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
 estimated Pearson divergence (\(\bar{PE}_\text{transformed} = 0.085\),
 \(\text{range} = [0.080, 0.091]\)) than the semi-continuous modelling
 strategy (\(\bar{PE}_\text{semi-continuous} = 0.047\),
 \(\text{range} = [0.044, 0.050]\)). Although the difference may seem
+<<<<<<< HEAD
+>>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
+=======
 >>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
 small in an absolute sense, it is substantial in a relative sense.
 Additionally, the variability in estimated Pearson divergences for each
@@ -1937,6 +1991,7 @@ density ratio estimation, can be sensitive to the choice of kernel, and
 the use of a Gaussian kernel, while a reasonable and versatile default,
 may not be appropriate in every situation. Categorical variables, for
 <<<<<<< HEAD
+<<<<<<< HEAD
 instance, enter the Gaussian kernel through one indicator per category.
 Our simulations and application suggest that with sufficient data, this
 does not pose severe problems to the density ratio estimates. However,
@@ -1988,6 +2043,8 @@ because utility measures reward synthetic data for being as similar to
 the observed data as possible. Balancing privacy with utility in a
 common framework might therefore prove fruitful.
 =======
+=======
+>>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
 instance, are not naturally incorporated in the current set-up. To deal
 with this issue, we created dummy variables for the categories of the
 categorical variables in our illustration, which provided reasonable
@@ -2552,11 +2609,19 @@ Equation~\ref{eq-squared-error-loss}.
 \begin{Shaded}
 \begin{Highlighting}[]
 <<<<<<< HEAD
+<<<<<<< HEAD
 \NormalTok{Dx }\OtherTok{\textless{}{-}}\NormalTok{ densityratio}\SpecialCharTok{:::}\FunctionTok{distance}\NormalTok{(x, x, }\ConstantTok{FALSE}\NormalTok{)}
 \NormalTok{Dy }\OtherTok{\textless{}{-}}\NormalTok{ densityratio}\SpecialCharTok{:::}\FunctionTok{distance}\NormalTok{(y, x, }\ConstantTok{FALSE}\NormalTok{)}
 
 \NormalTok{Kx }\OtherTok{\textless{}{-}}\NormalTok{ densityratio}\SpecialCharTok{:::}\FunctionTok{kernel\_gaussian}\NormalTok{(Dx, }\AttributeTok{sigma =} \DecValTok{2}\NormalTok{)}
 \NormalTok{Ky }\OtherTok{\textless{}{-}}\NormalTok{ densityratio}\SpecialCharTok{:::}\FunctionTok{kernel\_gaussian}\NormalTok{(Dy, }\AttributeTok{sigma =} \DecValTok{2}\NormalTok{)}
+=======
+\NormalTok{Dx }\OtherTok{\textless{}{-}}\NormalTok{ densityratio}\SpecialCharTok{:::}\FunctionTok{distance}\NormalTok{(x, x, }\ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{Dy }\OtherTok{\textless{}{-}}\NormalTok{ densityratio}\SpecialCharTok{:::}\FunctionTok{distance}\NormalTok{(y, x, }\ConstantTok{TRUE}\NormalTok{)}
+
+\NormalTok{Kx }\OtherTok{\textless{}{-}}\NormalTok{ densityratio}\SpecialCharTok{:::}\FunctionTok{kernel\_gaussian}\NormalTok{(Dx, }\AttributeTok{sigma =} \DecValTok{1}\NormalTok{)}
+\NormalTok{Ky }\OtherTok{\textless{}{-}}\NormalTok{ densityratio}\SpecialCharTok{:::}\FunctionTok{kernel\_gaussian}\NormalTok{(Dy, }\AttributeTok{sigma =} \DecValTok{1}\NormalTok{)}
+>>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
 =======
 \NormalTok{Dx }\OtherTok{\textless{}{-}}\NormalTok{ densityratio}\SpecialCharTok{:::}\FunctionTok{distance}\NormalTok{(x, x, }\ConstantTok{TRUE}\NormalTok{)}
 \NormalTok{Dy }\OtherTok{\textless{}{-}}\NormalTok{ densityratio}\SpecialCharTok{:::}\FunctionTok{distance}\NormalTok{(y, x, }\ConstantTok{TRUE}\NormalTok{)}
@@ -2640,8 +2705,11 @@ Regularization parameter (lambda): num [1:20] 1000 483.3 233.6 112.9 54.6 ...
 Optimal sigma (loocv): 0.7045195
 Optimal lambda (loocv): 1.43845
 <<<<<<< HEAD
+<<<<<<< HEAD
 Optimal kernel weights (loocv): num [1:250] 0.03193 0.02459 0.00951 0.01312 0.01078 ...
 =======
+=======
+>>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
 Optimal kernel weights (loocv): num [1:251] 0.03123 0.03174 0.02443 0.00876 0.01296 ...
 >>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
  

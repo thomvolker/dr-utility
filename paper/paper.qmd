@@ -61,6 +61,7 @@ keywords: synthetic data, utility, density ratio, privacy, disclosure limitation
 bibliography: bibliography.bib
 params:
   runsims: true
+  runsims: true
 ---
 
 # Introduction
@@ -660,6 +661,7 @@ sims |>
                "B" = "Average estimated density ratio",
                "C" = "True density ratio")
   ) +
+  scale_y_continuous(breaks = 0:7, limits = c(0,7)) +
   scale_y_continuous(breaks = 0:7, limits = c(0,7)) +
   theme(legend.position = "bottom",
         text = element_text(family = "LM Roman 10", size = 8),
