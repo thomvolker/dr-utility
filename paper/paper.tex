@@ -285,7 +285,6 @@ University\\Utrecht,\ 3584CH\\\href{mailto:e.vankesteren1@uu.nl}{e.vankesteren1@
 \maketitle
 \begin{abstract}
 Synthetic data generation is a promising technique to facilitate the use
-<<<<<<< HEAD
 of sensitive data while mitigating the risk of privacy breaches. For
 synthetic data to be useful in downstream tasks, it needs to be of
 sufficient quality. Various methods have been proposed to measure the
@@ -305,30 +304,6 @@ of synthesis models. We conclude that density ratio estimation is a
 valuable tool in synthetic data generation workflows and make the
 methodology available through the open source R-package
 \texttt{densityratio}.
-=======
-of sensitive data while mitigating the risk of privacy breaches.
-However, for synthetic data to be useful in downstream analysis tasks,
-it needs to be of sufficient quality. Various methods have been proposed
-to measure the utility of synthetic data, but their results are often
-incomplete or even misleading. In this paper, we propose to use the
-density ratio estimation framework to improve quality evaluation for
-synthetic data, and thereby improve the quality of synthesized datasets.
-We show how this framework relates to and builds on existing measures,
-yielding global and local utility measures that are informative and easy
-to interpret. The proposed methodology employs automatic, non-parametric
-model selection for the density ratio, and thus requires little to no
-manual model specification. Through simulations, we find that density
-ratio estimation yields more accurate estimates of global utility than
-established procedures. A real-world data application demonstrates how
-the density ratio can guide refinements of synthesis models and can be
-used to improve downstream analyses. We conclude that density ratio
-estimation is a valuable tool in synthetic data generation workflows and
-make the methodology available through the open source R-package
-densityratio.
-<<<<<<< HEAD
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
-=======
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
 \end{abstract}
 {\bfseries \emph Keywords}
 \def\sep{\textbullet\ }
@@ -349,18 +324,8 @@ tremendously. Open data allows third-party researchers to answer
 research questions with already collected data, freeing up resources
 that would otherwise be devoted to data collection
 (\citeproc{ref-ramachandran_open_2021}{Ramachandran, Bugbee, and Murphy
-<<<<<<< HEAD
-<<<<<<< HEAD
 2021}). Sharing data with the accompanying analysis code allows others
 to validate research findings and build upon the work
-=======
-2021}). Sharing data with the accompanying with code allows others to
-validate research findings and build upon the work
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
-=======
-2021}). Sharing data with the accompanying with code allows others to
-validate research findings and build upon the work
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
 (\citeproc{ref-obels_analysis_2020}{Obels et al. 2020};
 \citeproc{ref-crosas_automating_2015}{Crosas et al. 2015}). Students can
 benefit from open data, as it fosters education with realistic data
@@ -489,7 +454,6 @@ output of global utility measures can be hard to interpret, and say
 little about the regions in which the synthetic data do not resemble the
 true data accurately enough.
 
-<<<<<<< HEAD
 To overcome some of the issues related to traditional global utility
 measures, we approach global utility evaluation from the perspective of
 density ratio estimation. The density ratio estimation framework
@@ -533,46 +497,6 @@ synthetic versions of the U.S. Current Population Survey. We conclude
 with a discussion of the results, highlight the strengths and weaknesses
 of the density ratio framework, and provide recommendations for future
 research.
-=======
-To overcome the issues related to traditional global utility measures,
-we propose to use the density ratio estimation framework
-(\citeproc{ref-sugiyama_suzuki_kanamori_2012}{Sugiyama, Suzuki, and
-Kanamori 2012a}) as a way of evaluating utility. Intuitively, if two
-data sets have similar multivariate distributions, the density ratio
-should be close to one over the range of the data. If the distributions
-of the observed and synthetic data are very different, the density ratio
-should be far from one at those regions where the distributions differ.
-The density ratio estimation framework approaches the problem by
-estimating the density ratio directly in a non-parametric way
-(\citeproc{ref-sugiyama_suzuki_kanamori_2012}{Sugiyama, Suzuki, and
-Kanamori 2012a}). This approach alleviates the challenging problem of
-estimating two densities, which may magnify estimation errors when
-subsequently taking their ratio. The density ratio framework is made
-readily available in the \texttt{R}-package \texttt{densityratio}
-(\citeproc{ref-densityratio}{Volker 2023}), which attempts to further
-simplify the procedure by implementing automatic hyperparameter
-optimization, which mitigates the issue of model specification.
-Importantly, the density ratio is estimated over the entire range of the
-data, which provides measures of utility at every (possible) point in
-the data space. This point-specific quantification of utility turns out
-to be a useful side-product, as it allows to reweigh analyses on
-synthetic data when further improving the utility directly is not
-possible.
-
-In the remainder of the article, we introduce the density ratio
-framework and connect it to traditional utility measures as the \(pMSE\)
-and the Kullback-Leibler divergence. We then present simulations to
-demonstrate the performance of density ratio estimation in stylized
-settings and compare it to traditional utility measures. Subsequently,
-we apply density ratio estimation in a case study where we evaluate the
-utility of multiple synthetic versions of the U.S. Current Population
-Survey. We conclude with a discussion of the results, highlight the
-strengths and weaknesses of the density ratio framework, and provide
-recommendations for future research.
-<<<<<<< HEAD
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
-=======
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
 
 \section{Background}\label{background}
 
@@ -627,8 +551,6 @@ mean-squared error (\(pMSE\)), introduced by Woo et al.
 (\citeproc{ref-Woo_global_2009}{2009}) and further developed in Snoke et
 al. (\citeproc{ref-snoke_utility_2018}{2018}), formalizes this
 intuition. Let \(I_i\) denote an indicator variable that equals \(1\) if
-<<<<<<< HEAD
-<<<<<<< HEAD
 observation \(i\) (\(i \in \{1, \dots, N\}\); \(N = \nobs + \nsyn\))
 belongs to the synthetic data, and \(0\) otherwise. These indicators are
 used in a classifier that outputs the predicted probability of
@@ -636,17 +558,6 @@ observation \(i\) being a synthetic record \(\hat{\pi}_i\) based on the
 observation's scores on the variables (this can be the set of all
 variables, but also a subset). From these, the utility statistic is
 calculated as \begin{equation}\phantomsection\label{eq-pMSE}{
-=======
-=======
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
-observation \(i\) (\(i \in 1, \dots, N\); \(N = \nobs + \nsyn\)) belongs
-to the synthetic data, and \(0\) otherwise. These indicators are used in
-a classifier that outputs the predicted probability of observation \(i\)
-being a synthetic record \(\hat{\pi}_i\) based on the observation's
-scores on the variables (this can be the set of all variables, but also
-a subset). From these, the utility statistic is calculated as
-\begin{equation}\phantomsection\label{eq-pMSE}{
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
 pMSE = \frac{1}{N} \sum_{i=1}^N \Big(\hat{\pi}_i - \frac{\nsyn}{N}\Big)^2,
 }\end{equation} which ought to be smaller when the synthetic data is
 more like the observed data. Crucially, the \(pMSE\) depends on the
@@ -744,27 +655,15 @@ by modelling the density ratio \(r(\bx)\). In our case, we define
 \(r(\bx)\) as the ratio between the probability distributions of the
 numerator samples, taken from the observed data distribution,
 \(\pobs(\bx)\), and the denominator samples, taken from the synthetic
-<<<<<<< HEAD
-<<<<<<< HEAD
 data distribution, \(\psyn(\bx)\), assumed to encompass the support of
 the observed data, such that
 \begin{equation}\phantomsection\label{eq-dr}{
-=======
-data distribution, \(\psyn(\bx)\), assumed to have common support, such
-that \begin{equation}\phantomsection\label{eq-dr}{
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
-=======
-data distribution, \(\psyn(\bx)\), assumed to have common support, such
-that \begin{equation}\phantomsection\label{eq-dr}{
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
 r(\bx) = \frac{\pobs(\bx)}{\psyn(\bx)}.
 }\end{equation} This specification has the intuitive interpretation that
 in locations where the density ratio takes values larger than 1, too few
 synthetic observations are generated in that region. Conversely, in
 locations where the density ratio takes values smaller than one, too
 many synthetic observations are generated in that region (see
-<<<<<<< HEAD
-<<<<<<< HEAD
 Figure~\ref{fig-dr-plot}). We take the current form of the density
 ratio, instead of its reciprocal, for two reasons. First, this
 formulation corresponds to the familiar form of the Kullback-Leibler
@@ -783,22 +682,6 @@ overview), and subsequently compute the ratio of these estimated
 densities. However, density estimation is one of the hardest tasks in
 statistical learning, unavoidably leading to estimation errors for both
 densities, especially in high dimensions
-=======
-=======
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
-Figure~\ref{fig-dr-plot}). We put \(\pobs(\bx)\) in the numerator such
-that it plays the role of the actual distribution, while \(\psyn(\bx)\)
-serves as the approximating distribution (we briefly come back to this
-in the next section). A straightforward approach to estimating
-\(r(\bx)\) from samples of \(\pobs(\bx)\) and \(\psyn(\bx)\) would be to
-estimate the observed and synthetic data density separately, for example
-using kernel density estimation (e.g., see
-\citeproc{ref-Scott1992}{Scott 1992} for an overview), and subsequently
-compute the ratio of these estimated densities. However, density
-estimation is one of the hardest tasks in statistical learning,
-unavoidably leading to estimation errors for both densities, especially
-in high dimensions
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
 (\citeproc{ref-sugiyama_suzuki_kanamori_2012}{Sugiyama, Suzuki, and
 Kanamori 2012a}). When subsequently taking the ratio of the estimated
 densities, estimation errors tend to be magnified. Direct density ratio
@@ -979,25 +862,12 @@ estimated. The \texttt{densityratio} package in R
 (\citeproc{ref-densityratio}{Volker 2023}) provides an implementation of
 commonly used loss functions with a Gaussian kernel basis function. The
 package comes with an easy-to-use interface, automatic cross-validation
-<<<<<<< HEAD
 of hyperparameters and builds on \texttt{C++} for fast computation.
 Alternatively, parameter estimation can be carried out using standard
 optimization techniques (see Appendix \ref{sec-app-A} for a brief
 comparison of both approaches). The density ratio estimation framework
 thus equips researchers with a measure of utility which is accurate,
 fast to compute and does not require user specification of the model.
-=======
-of hyperparameters and builds on \texttt{C++} for fast computation (see
-Appendix \ref{sec-app-A} for a brief demonstration). Alternatively,
-parameter estimation can be carried out using standard optimization
-techniques (see Appendix \ref{sec-app-A} for a brief demonstration of
-both approaches). The density ratio estimation framework thus equips
-researchers with a measure of utility which is accurate, fast to compute
-and does not require user specification of the model.
-<<<<<<< HEAD
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
-=======
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
 
 \subsubsection{Evaluating data utility with the density
 ratio}\label{evaluating-data-utility-with-the-density-ratio}
@@ -1006,7 +876,6 @@ Having estimated the density ratio, we can evaluate both global and
 local utility of the synthetic data. Like other global utility measures,
 the density ratio can be used to construct a single discrepancy measure
 that quantifies the degree of misfit of the synthetic data. The density
-<<<<<<< HEAD
 ratio can be used to calculate an empirical \(f\)-divergence between the
 observed and synthetic data distributions, which serves as a measure of
 utility for the synthetic data. For example, the empirical Pearson
@@ -1027,24 +896,6 @@ divergence measure to the null distribution of divergence measures
 obtained using random permutations of the observed and synthetic data
 (see, for example, \citeproc{ref-sugiyama_lstst_2011}{Sugiyama, Suzuki,
 et al. 2011}; \citeproc{ref-Wornowizki2016}{Wornowizki and Fried 2016};
-=======
-ratio can be used to directly calculate some \(f\)-divergence between
-the observed and synthetic data distributions, which serves as a measure
-of utility for the synthetic data. Although this divergence statistic is
-difficult to interpret in an absolute sense, it can be used as a
-relative measure of the quality of the synthetic data. That is, for
-different synthetic data sets, we can calculate the divergence to the
-observed data, and compare these values to determine which synthetic
-data set is most similar to the observed data. More formally, the
-\(f\)-divergence can be used in a permutation test to determine whether
-the synthetic data is generated from the same distribution as the
-observed data. The corresponding \(p\)-value can be calculated by
-comparing the observed divergence measure to the null distribution of
-divergence measures obtained using random permutations of the observed
-and synthetic data (see, for example,
-\citeproc{ref-sugiyama_lstst_2011}{Sugiyama, Suzuki, et al. 2011};
-\citeproc{ref-Wornowizki2016}{Wornowizki and Fried 2016};
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
 \citeproc{ref-kanamori_divergence_2012}{Kanamori, Suzuki, and Sugiyama
 2012a}).
 
@@ -1123,15 +974,6 @@ Figure~\ref{fig-densities-sim1}), with the following parameters:
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-<<<<<<< HEAD
-=======
-  Laplace distribution with location parameter \(\mu = 1\) and scale
-  \(b = 1\).
-\item
-<<<<<<< HEAD
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
-=======
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
   Log-normal distribution with log-mean
   \(\mu_{\text{log}} = \log \{1/\sqrt{3} \}\) and log-variance
   \(\sigma^2_\text{log} = \log 3\).
@@ -1414,8 +1256,6 @@ which is only estimated when the number of parameters is smaller than
 \toprule
 $n$ & $D$ & $PE$ & $PE_{\text{fixed}}$ & $KL_1$ & $KL_{\sqrt{n}}$ & $MMD$ & $pMSE_{\text{CART}_{cp}}$ & $pMSE_{\text{logit}}$ & $pMSE_{\text{logit, int}}$\\
 \midrule
-<<<<<<< HEAD
-<<<<<<< HEAD
 100 & 5 & 0.65 & 0.84 & 0.86 & 0.86 & 0.75 & 0.35 & 0.22 & 0.36\\
 100 & 25 & 0.63 & 0.68 & 0.83 & 0.93 & 0.63 & 0.32 & 0.23 & -\\
 100 & 50 & 0.54 & 0.59 & 0.68 & 0.83 & 0.51 & 0.37 & 0.34 & -\\
@@ -1427,32 +1267,6 @@ $n$ & $D$ & $PE$ & $PE_{\text{fixed}}$ & $KL_1$ & $KL_{\sqrt{n}}$ & $MMD$ & $pMS
 2000 & 5 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.97 & 0.16 & 0.30\\
 2000 & 25 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.99 & 0.25 & 0.01\\
 2000 & 50 & 1.00 & 1.00 & 1.00 & 1.00 & 1.00 & 0.96 & 0.31 & 0.01\\
-=======
-100 & 5 & 0.583 & 0.844 & 0.904 & 0.362 & 0.188\\
-100 & 25 & 0.450 & 0.838 & 0.933 & 0.368 & 0.250\\
-100 & 50 & 0.363 & 0.673 & 0.786 & 0.352 & 0.352\\
-\addlinespace
-1000 & 5 & 1.000 & 1.000 & 1.000 & 0.885 & 0.173\\
-1000 & 25 & 1.000 & 1.000 & 1.000 & 0.898 & 0.242\\
-1000 & 50 & 0.997 & 1.000 & 1.000 & 0.839 & 0.316\\
-\addlinespace
-2000 & 5 & 1.000 & 1.000 & 1.000 & 0.882 & 0.173\\
-2000 & 25 & 1.000 & 1.000 & 1.000 & 0.816 & 0.247\\
-2000 & 50 & 1.000 & 1.000 & 1.000 & 0.780 & 0.324\\
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
-=======
-100 & 5 & 0.583 & 0.844 & 0.904 & 0.362 & 0.188\\
-100 & 25 & 0.450 & 0.838 & 0.933 & 0.368 & 0.250\\
-100 & 50 & 0.363 & 0.673 & 0.786 & 0.352 & 0.352\\
-\addlinespace
-1000 & 5 & 1.000 & 1.000 & 1.000 & 0.885 & 0.173\\
-1000 & 25 & 1.000 & 1.000 & 1.000 & 0.898 & 0.242\\
-1000 & 50 & 0.997 & 1.000 & 1.000 & 0.839 & 0.316\\
-\addlinespace
-2000 & 5 & 1.000 & 1.000 & 1.000 & 0.882 & 0.173\\
-2000 & 25 & 1.000 & 1.000 & 1.000 & 0.816 & 0.247\\
-2000 & 50 & 1.000 & 1.000 & 1.000 & 0.780 & 0.324\\
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
 \bottomrule
 \end{tabularx}
 
@@ -1520,8 +1334,6 @@ relationships.
 }
 
 \caption{\label{fig-sim2-results}The estimated utility measures (\(PE\),
-<<<<<<< HEAD
-<<<<<<< HEAD
 \(KL_{\sqrt{n}}\), \(MMD\) and \(pMSE_{\text{cart}_{cp}}\)) for
 \(n = 1000\) observations and \(D = 50\) variables in \(500\)
 simulations for the three increasingly accurate synthetic data models.
@@ -1529,19 +1341,6 @@ All metrics show how the estimated utility improves with the refinements
 of the synthesis models, but \(PE\) and \(KL_{\sqrt{n}}\) show less
 variability and catch the synthesis model improvements more
 consistently.}
-=======
-=======
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
-\(KL_{\sqrt{n}}\) and \(pMSE_{\text{cart}}\)) for \(n = 1000\)
-observations and \(D = 25\) variables in \(1000\) simulations for the
-three increasingly accurate synthetic data models. All metrics show how
-the estimated utility improves with the refinements of the synthesis
-models, but \(PE\) and \(KL_{\sqrt{n}}\) show less variability and catch
-the synthesis model improvements more consistently.}
-<<<<<<< HEAD
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
-=======
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
 
 \end{figure}%
 
@@ -1697,24 +1496,11 @@ variables, as there are no differences in synthesis methods. When
 evaluating the global utility of the two synthesis strategies, the
 improvement in synthesis models is reflected in the Pearson divergence.
 That is, the transformed modelling strategy has a higher average
-<<<<<<< HEAD
-<<<<<<< HEAD
 estimated Pearson divergence
 (\(\overline{PE}_\text{transformed} = 0.405\),
 \(\text{range} = [0.318, 0.452]\)) than the semi-continuous modelling
 strategy (\(\overline{PE}_\text{semi-continuous} = 0.104\),
 \(\text{range} = [0.093, 0.128]\)). Although the difference may seem
-=======
-=======
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
-estimated Pearson divergence (\(\bar{PE}_\text{transformed} = 0.085\),
-\(\text{range} = [0.080, 0.091]\)) than the semi-continuous modelling
-strategy (\(\bar{PE}_\text{semi-continuous} = 0.047\),
-\(\text{range} = [0.044, 0.050]\)). Although the difference may seem
-<<<<<<< HEAD
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
-=======
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
 small in an absolute sense, it is substantial in a relative sense.
 Additionally, the variability in estimated Pearson divergences for each
 synthesis strategy is much smaller than the difference between the two
@@ -1776,7 +1562,6 @@ overlap more for both synthesis strategies, showing that at least
 marginally, the discrepancy between the observed data distribution and
 the synthetic data distributions is smaller.
 
-<<<<<<< HEAD
 For the semi-continuous modelling strategy, there is some spread in
 density ratio values, but there is no clear pattern, and the synthetic
 and observed data points are mostly overlapping. Hence, marginally, the
@@ -1790,104 +1575,6 @@ this regularization is beneficial, as it prevents the density ratio from
 becoming very large around the location of outlying observed data
 points, potentially revealing the location of these points. The
 regularization thus limits the influence of individual observations.
-=======
-Additionally, we note that in the tails of the distribution, the
-estimated density ratios are regularized, such that the high values for
-tax in the observed data do not yield extremely high density ratio
-values. From a utility perspective, this might be undesirable, as misfit
-in the tails of the distribution might go by unnoticed. However, from a
-privacy perspective, this regularization is beneficial, as it prevents
-the density ratio from becoming very large around the location of
-outlying observed data points, potentially revealing the location of
-these points. The regularization thus ensures that the density ratio is
-not overly sensitive to individual observations.
-
-Finally, we illustrate another use of the density ratio as a local
-utility measure, namely, using the density ratio as importance weights
-in downstream analysis tasks. In this case, we consider the synthetic
-data as a sample that suffers from selection bias, and we use the
-estimated density ratio as importance weights to correct for this bias
-when making inferences. Using importance weighting after density ratio
-estimation, it is possible to obtain consistent estimates of the
-population parameters (\citeproc{ref-kanamori_ulsif_2009}{Kanamori,
-Hido, and Sugiyama 2009}; \citeproc{ref-Kanamori2012}{Kanamori, Suzuki,
-and Sugiyama 2012b}), even when the synthesis method is not consistent.
-Consider the case that we deem our semi-continuous synthetic data model
-sufficient from both a privacy and utility perspective. Perhaps using
-more complex synthesis models would yield higher utility, but at the
-cost of a higher disclosure risk. To further improve the utility of the
-semi-continuous synthetic data, we can release the estimated density
-ratio values, such that a third-party can use these values as importance
-weights in their analysis. Releasing these weights obviously adds to the
-disclosure risk as more information about the observed data is provided.
-However, the density ratio values might be less disclosive then
-synthetic data generated with a more complex synthesis model. Although
-this is no formal guarantee, the regularization in the density ratio
-model limits the influence each observation has on the density ratio
-values. We return to this issue in the discussion.
-
-\linespread{1}
-
-\begin{table}
-
-\caption{\label{tbl-application-regression}Linear regression
-coefficients for the observed data, synthetic data and reweighted
-synthetic data using the density ratio as importance weights. Boldface
-text indicates which coefficient has smaller absolute bias relative to
-the observed data.}
-
-\centering{
-
-\begin{tabular}{lrll}
-\toprule
-Variable & Observed & Synthetic & Reweighted\\
-\midrule
-Intercept & 10.297 & \textbf{10.192} & 10.182\\
-Age & -0.003 & -0.005 & \textbf{-0.004}\\
-Education: High school & 0.283 & 0.415 & \textbf{ 0.397}\\
-Education: Associate or Bachelor's degree & 0.593 & 0.782 & \textbf{ 0.744}\\
-Education: Master's degree or higher & 1.016 & 1.135 & \textbf{ 1.092}\\
-Marital: Separated & -0.500 & \textbf{-0.434} & -0.433\\
-Marital: Widowed & -0.467 & \textbf{-0.471} & -0.448\\
-Marital: Single & -0.491 & -0.592 & \textbf{-0.561}\\
-Marital: Widowed or divorced & -0.549 & \textbf{-0.518} & -0.505\\
-Race: Non-white & -0.090 & \textbf{-0.109} & -0.110\\
-Sex: Female & -0.117 & -0.134 & \textbf{-0.126}\\
-log(Tax + 1) & 0.067 & 0.071 & \textbf{ 0.067}\\
-log(Social security + 1) & -0.026 & -0.009 & \textbf{-0.016}\\
-\bottomrule
-\end{tabular}
-
-}
-
-\end{table}%
-
-\linespread{2}
-
-To demonstrate the idea, we fit a linear regression model predicting the
-logarithm of household income using all predictors in the data set
-(i.e., age, household property taxes, social security payments, sex,
-race, marital status and education level) on the observed data and the
-semi-continuous synthetic data. Subsequently, we estimate the model on
-the semi-continuous synthetic data using the estimated density ratio
-values as importance weights. Table~\ref{tbl-application-regression}
-shows the coefficients of these regression models averaged over the
-\(m=5\) synthetic datasets, where boldface text denotes the coefficient
-with smallest absolute bias compared to the estimate obtained from the
-observed data. The table shows that although the synthetic regression
-coefficients are quite close to the observed data coefficients, the
-reweighed coefficients further improve the accuracy. Especially for the
-continuous predictors, age, household property taxes and social security
-payments, using the density ratio weights improves the estimates.
-Averaging the absolute normalized bias over all coefficients and all
-synthetic data sets yields an improvement from approximately
-\(\text{avg}(|\beta_\text{obs}-\beta_\text{syn}|/SE_\text{obs}) = 1.98\)
-to
-\(\text{avg}(|\beta_\text{obs}-\beta_\text{syn-adj}|/SE_\text{obs}) = 1.54\)
-after reweighing. Hence, besides providing a measure of global utility,
-the estimated density ratio can be used to further improve the utility
-of the synthetic data.
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
 
 \section{Discussion and conclusion}\label{discussion-and-conclusion}
 
@@ -1990,8 +1677,6 @@ several open questions remain. Kernel methods, as typically employed in
 density ratio estimation, can be sensitive to the choice of kernel, and
 the use of a Gaussian kernel, while a reasonable and versatile default,
 may not be appropriate in every situation. Categorical variables, for
-<<<<<<< HEAD
-<<<<<<< HEAD
 instance, enter the Gaussian kernel through one indicator per category.
 Our simulations and application suggest that with sufficient data, this
 does not pose severe problems to the density ratio estimates. However,
@@ -2042,29 +1727,6 @@ In principle, synthetic data utility should never be judged on its own,
 because utility measures reward synthetic data for being as similar to
 the observed data as possible. Balancing privacy with utility in a
 common framework might therefore prove fruitful.
-=======
-=======
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
-instance, are not naturally incorporated in the current set-up. To deal
-with this issue, we created dummy variables for the categories of the
-categorical variables in our illustration, which provided reasonable
-results. However, other solutions (i.e., different kernels or distance
-measures) may lead to improvements. Additionally, our results showed
-that the current approach to regularization is not ideal, as the density
-ratio estimates are shrunk towards an estimated intercept. However, when
-the intercept deviates from one, the numerator or denominator density
-are up or downweighted. Rather, one would like to shrink the density
-ratio estimates towards one, as this is more in line with the
-interpretation that there is no information to estimate the density
-ratio. Finally, releasing information from the density ratio may pose an
-additional privacy risk, as it leaks additional information about the
-original data. Presumably, solely releasing a global utility measure,
-such as the Pearson divergence, will yield only additional risk.
-Releasing the density ratio values themselves may, however, pose
-unacceptable privacy risks, especially when the density ratio model is
-sensitive to extreme cases. Privatizing density ratio estimation
-presents an interesting avenue for future research.
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
 
 Despite these open questions, we have shown that already in its current
 form, density ratio estimation provides a flexible and informative
@@ -2608,27 +2270,11 @@ Equation~\ref{eq-squared-error-loss}.
 
 \begin{Shaded}
 \begin{Highlighting}[]
-<<<<<<< HEAD
-<<<<<<< HEAD
 \NormalTok{Dx }\OtherTok{\textless{}{-}}\NormalTok{ densityratio}\SpecialCharTok{:::}\FunctionTok{distance}\NormalTok{(x, x, }\ConstantTok{FALSE}\NormalTok{)}
 \NormalTok{Dy }\OtherTok{\textless{}{-}}\NormalTok{ densityratio}\SpecialCharTok{:::}\FunctionTok{distance}\NormalTok{(y, x, }\ConstantTok{FALSE}\NormalTok{)}
 
 \NormalTok{Kx }\OtherTok{\textless{}{-}}\NormalTok{ densityratio}\SpecialCharTok{:::}\FunctionTok{kernel\_gaussian}\NormalTok{(Dx, }\AttributeTok{sigma =} \DecValTok{2}\NormalTok{)}
 \NormalTok{Ky }\OtherTok{\textless{}{-}}\NormalTok{ densityratio}\SpecialCharTok{:::}\FunctionTok{kernel\_gaussian}\NormalTok{(Dy, }\AttributeTok{sigma =} \DecValTok{2}\NormalTok{)}
-=======
-\NormalTok{Dx }\OtherTok{\textless{}{-}}\NormalTok{ densityratio}\SpecialCharTok{:::}\FunctionTok{distance}\NormalTok{(x, x, }\ConstantTok{TRUE}\NormalTok{)}
-\NormalTok{Dy }\OtherTok{\textless{}{-}}\NormalTok{ densityratio}\SpecialCharTok{:::}\FunctionTok{distance}\NormalTok{(y, x, }\ConstantTok{TRUE}\NormalTok{)}
-
-\NormalTok{Kx }\OtherTok{\textless{}{-}}\NormalTok{ densityratio}\SpecialCharTok{:::}\FunctionTok{kernel\_gaussian}\NormalTok{(Dx, }\AttributeTok{sigma =} \DecValTok{1}\NormalTok{)}
-\NormalTok{Ky }\OtherTok{\textless{}{-}}\NormalTok{ densityratio}\SpecialCharTok{:::}\FunctionTok{kernel\_gaussian}\NormalTok{(Dy, }\AttributeTok{sigma =} \DecValTok{1}\NormalTok{)}
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
-=======
-\NormalTok{Dx }\OtherTok{\textless{}{-}}\NormalTok{ densityratio}\SpecialCharTok{:::}\FunctionTok{distance}\NormalTok{(x, x, }\ConstantTok{TRUE}\NormalTok{)}
-\NormalTok{Dy }\OtherTok{\textless{}{-}}\NormalTok{ densityratio}\SpecialCharTok{:::}\FunctionTok{distance}\NormalTok{(y, x, }\ConstantTok{TRUE}\NormalTok{)}
-
-\NormalTok{Kx }\OtherTok{\textless{}{-}}\NormalTok{ densityratio}\SpecialCharTok{:::}\FunctionTok{kernel\_gaussian}\NormalTok{(Dx, }\AttributeTok{sigma =} \DecValTok{1}\NormalTok{)}
-\NormalTok{Ky }\OtherTok{\textless{}{-}}\NormalTok{ densityratio}\SpecialCharTok{:::}\FunctionTok{kernel\_gaussian}\NormalTok{(Dy, }\AttributeTok{sigma =} \DecValTok{1}\NormalTok{)}
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
 
 \NormalTok{loss }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(alpha, Kx, Ky) \{}
   \FunctionTok{mean}\NormalTok{((Ky }\SpecialCharTok{\%*\%}\NormalTok{ alpha }\SpecialCharTok{{-}} \DecValTok{1}\NormalTok{) }\SpecialCharTok{*}\NormalTok{ Ky }\SpecialCharTok{\%*\%}\NormalTok{ alpha }\SpecialCharTok{{-}}\NormalTok{ (Ky }\SpecialCharTok{\%*\%}\NormalTok{ alpha }\SpecialCharTok{{-}} \DecValTok{1}\NormalTok{)}\SpecialCharTok{\^{}}\DecValTok{2} \SpecialCharTok{/} \DecValTok{2}\NormalTok{) }\SpecialCharTok{{-}}
@@ -2704,14 +2350,7 @@ Regularization parameter (lambda): num [1:20] 1000 483.3 233.6 112.9 54.6 ...
 
 Optimal sigma (loocv): 0.7045195
 Optimal lambda (loocv): 1.43845
-<<<<<<< HEAD
-<<<<<<< HEAD
 Optimal kernel weights (loocv): num [1:250] 0.03193 0.02459 0.00951 0.01312 0.01078 ...
-=======
-=======
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
-Optimal kernel weights (loocv): num [1:251] 0.03123 0.03174 0.02443 0.00876 0.01296 ...
->>>>>>> 4ea1fb197615c75dee82b0e4e6509c7778e3a9ec
  
 \end{verbatim}
 
