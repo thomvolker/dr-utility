@@ -4,3 +4,8 @@
 .Ruserdata
 /data/
 /results/
+paper.zip
+/densityratio-simulations/results/
+/densityratio-simulations/data/
+*.docx
+paper2.zip
