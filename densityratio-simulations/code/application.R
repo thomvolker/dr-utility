@@ -5,14 +5,9 @@
 
 load("data/cps5000.RData")
 
-library(synthpop)
-library(densityratio)
-library(dplyr)
-library(tidyr)
-library(purrr)
 library(furrr)
 
-plan(multisession, workers = 16)
+plan(multisession, workers = parallel::detectCores() - 10)
 
 ################################################################################
 ## Data wrangling and creating synthetic data
@@ -100,52 +95,7 @@ PE_allvars <- synlist |>
 PE |> map(\(syn) map_dbl(syn, mean)) |> data.frame()
 PE_allvars |> map(~map_dbl(.x, ~summary(.x) |> {\(x) x$PE}()) |> mean())
 
-################################################################################
-## Reweighting using density ratio estimates
-################################################################################
 
-true_fit <- lm(
-  log(income) ~ . - tax - ss + log(tax+1) + log(ss+1), df
-)
-summary(true_fit)
-
-
-true_coefs <- coef(true_fit)
-true_ses <- vcov(true_fit) |> diag() |> sqrt()
-
-syn_coefs_semi <- lapply(
-  synlist$semi$syn,
-  \(syn) lm(
-    log(income) ~ . - tax - ss + log(tax+1) + log(ss+1), syn) |> coef()
-)
-
-syn_coefs_adj <- map2(PE_allvars$semi, synlist$semi$syn, \(w, syn) {
-  lm(log(income) ~ . - tax - ss + log(tax+1) + log(ss+1),
-     syn,
-     weights = pmax(0, predict(w, syn))
-     ) |> coef()
-})
-
-syn_coefs_cart <- lapply(
-  synlist$smoothed$syn,
-  \(syn) lm(log(income) ~ . - tax - ss + log(tax+1) + log(ss+1), syn) |> coef()
-)
-
-coefs <- data.frame(
-  true = true_coefs,
-  syn_semi = do.call(cbind, syn_coefs_semi) |> rowMeans(),
-  syn_adj = do.call(cbind, syn_coefs_adj) |> rowMeans()
-) |>
-  round(5)
-
-
-bias <- data.frame(
-  syn_semi = (do.call(cbind, syn_coefs_semi) |> rowMeans() - true_coefs) / true_ses,
-  syn_adj = (do.call(cbind, syn_coefs_adj) |> rowMeans() - true_coefs) / true_ses
-)
-
-
-save(list = c("df", "synlist", "PE", "PE_allvars",
-               "coefs", "bias"),
+save(list = c("df", "synlist", "PE", "PE_allvars"),
      file = "results/application.RData")
 
